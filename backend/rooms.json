@@ -1,0 +1,23 @@
+[
+  {
+    "name": "ServerRoom",
+    "min_level": 2,
+    "open": "09:00",
+    "close": "11:00",
+    "cooldown": 15
+  },
+  {
+    "name": "Vault",
+    "min_level": 3,
+    "open": "09:00",
+    "close": "10:00",
+    "cooldown": 30
+  },
+  {
+    "name": "R&D Lab",
+    "min_level": 1,
+    "open": "08:00",
+    "close": "12:00",
+    "cooldown": 10
+  }
+]

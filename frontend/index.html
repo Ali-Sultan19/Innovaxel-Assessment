@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Employee Access Simulator</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    textarea { width: 100%; }
+    table, th, td { border: 1px solid black; border-collapse: collapse; padding: 5px; }
+    th { background-color: #f0f0f0; }
+  </style>
+</head>
+<body>
+  <h2>Employee Access Simulator</h2>
+
+  <p>Paste JSON employee data below:</p>
+  <textarea id="jsonInput" rows="12">[
+  { "id": "EMP001", "access_level": 2, "request_time": "09:15", "room": "ServerRoom" },
+  { "id": "EMP002", "access_level": 1, "request_time": "09:30", "room": "Vault" }
+]</textarea>
+  <br><br>
+  <button onclick="simulateAccess()">Simulate Access</button>
+
+  <h3>Results</h3>
+  <table id="resultsTable">
+    <tr><th>Employee ID</th><th>Status</th><th>Reason</th></tr>
+  </table>
+
+<script>
+function simulateAccess() {
+  const data = JSON.parse(document.getElementById("jsonInput").value);
+
+  fetch("http://127.0.0.1:5000/simulate", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify(data)
+  })
+  .then(response => response.json())
+  .then(results => {
+    const table = document.getElementById("resultsTable");
+    table.innerHTML = "<tr><th>Employee ID</th><th>Status</th><th>Reason</th></tr>";
+    results.forEach(r => {
+      table.innerHTML += `<tr><td>${r.id}</td><td>${r.status}</td><td>${r.reason}</td></tr>`;
+    });
+  })
+  .catch(err => alert("Error: " + err));
+}
+</script>
+</body>
+</html>
